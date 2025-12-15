@@ -140,14 +140,24 @@ finish_setup:
     mov fs, ax
     mov gs, ax 
 
-    xor rdi, rdi
-    xor rsi, rsi
-    mov edi, [mb2_magic]
-    mov esi, [mb2_mbiaddr]
+;    xor rdi, rdi
+;    xor rsi, rsi
+;    mov edi, [mb2_magic]
+;    mov esi, [mb2_mbiaddr]
 
     call kernel_main
 
-global get_pml4t_addr
+global get_mb2_magic:function
+get_mb2_magic:
+    mov eax, [mb2_magic]
+    ret
+
+global get_mb2_magic:function
+get_mb2_addr:
+    mov eax, [mb2_mbiaddr]
+    ret
+
+global get_pml4t_addr:function
 get_pml4t_addr:
     mov rax, pml4t
     ret

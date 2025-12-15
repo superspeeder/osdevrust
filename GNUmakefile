@@ -33,4 +33,4 @@ os.iso: build grub.cfg
 	rm -r isodir
 
 run: os.iso
-	qemu-system-x86_64 -m 8G -cdrom os.iso
+	qemu-system-x86_64 -m 8G -cdrom os.iso -serial stdio

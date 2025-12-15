@@ -16,3 +16,6 @@ panic = "abort"
 [profile.release]
 panic = "abort"
 
+[dependencies]
+bitflags = { version = "2.10.0", default-features = false }
+x86_64 = { version = "0.15.4", features = ["nightly"] }
